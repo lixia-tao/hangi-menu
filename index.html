@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ХАНГИ | 蒙古冰煮羊餐厅</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部蒙古风格导航 -->
+    <header class="restaurant-header">
+        <div class="mongolian-pattern"></div>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="https://pic1.imgdb.cn/item/69c12e4bdc921df82a0c1f76.jpg" alt="ХАНГИ Logo" class="restaurant-logo">
+                <div class="restaurant-info">
+                    <h1 class="restaurant-name" id="restaurantName">ХАНГИ 蒙古冰煮羊</h1>
+                </div>
+            </div>
+            
+            <!-- 语言切换 -->
+            <div class="language-switch">
+                <button class="lang-btn active" data-lang="zh">中文</button>
+                <button class="lang-btn" data-lang="ru">РУС</button>
+            </div>
+
+            <!-- 会员中心 -->
+            <div class="member-center">
+                <button class="member-btn" id="memberCenterBtn">
+                    <i class="fas fa-user"></i>
+                    <span id="memberBtn">会员中心</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 餐厅信息 -->
+    <div class="restaurant-details">
+        <div class="detail-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span id="addressText">符拉迪沃斯托克 Лазо 8（一层）</span>
+        </div>
+        <div class="detail-item">
+            <i class="fas fa-phone"></i>
+            <span id="phoneText">+79244559999 (微信/TG/WhatsApp)</span>
+        </div>
+        <div class="detail-item">
+            <i class="fas fa-clock"></i>
+            <span id="hoursText">12:00-24:00</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 左侧菜单分类 -->
+        <aside class="menu-sidebar">
+            <ul class="category-list">
+                <li class="category-item active" data-category="必点">
+                    <div class="category-icon">🔥</div>
+                    <span class="category-name" id="catMust">必点</span>
+                </li>
+                <li class="category-item" data-category="草原菌蔬">
+                    <div class="category-icon">🥬</div>
+                    <span class="category-name" id="catVegetable">草原菌蔬</span>
+                </li>
+                <li class="category-item" data-category="原野涮品">
+                    <div class="category-icon">🍲</div>
+                    <span class="category-name" id="catHotpot">原野涮品</span>
+                </li>
+                <li class="category-item" data-category="大口吃肉">
+                    <div class="category-icon">🍖</div>
+                    <span class="category-name" id="catMeat">大口吃肉</span>
+                </li>
+                <li class="category-item" data-category="蒙古烧烤">
+                    <div class="category-icon">🔥</div>
+                    <span class="category-name" id="catBBQ">蒙古烧烤</span>
+                </li>
+                <li class="category-item" data-category="凉菜">
+                    <div class="category-icon">🥗</div>
+                    <span class="category-name" id="catCold">凉菜</span>
+                </li>
+                <li class="category-item" data-category="牧民主食">
+                    <div class="category-icon">🍚</div>
+                    <span class="category-name" id="catStaple">牧民主食</span>
+                </li>
+                <li class="category-item" data-category="草原甜品/饮品">
+                    <div class="category-icon">🥤</div>
+                    <span class="category-name" id="catDrink">甜品饮品</span>
+                </li>
+                <li class="category-item" data-category="酒水">
+                    <div class="category-icon">🍺</div>
+                    <span class="category-name" id="catAlcohol">酒水</span>
+                 </li>
+            </ul>
+        </aside>
+
+        <!-- 右侧菜品展示 -->
+        <main class="menu-content">
+            <div class="category-header">
+                <h2 id="currentCategory">必点</h2>
+                <div class="category-desc" id="categoryDesc">蒙古特色必点菜品</div>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- 菜品动态生成 -->
+            </div>
+        </main>
+    </div>
+
+    <!-- 底部购物车栏 -->
+    <div class="cart-bar" id="cartBar">
+        <div class="cart-info" id="cartToggle">
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </div>
+            <div class="cart-text">
+                <div class="cart-total-text" id="cartText">购物车</div>
+                <div class="cart-price" id="cartTotal">0 ₽</div>
+            </div>
+        </div>
+        <button class="order-btn" id="checkoutBtn" disabled>
+            <span id="checkoutText">立即下单</span>
+        </button>
+    </div>
+
+    <!-- 购物车侧边栏 -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 id="cartTitle">购物车</h3>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- 购物车项目动态生成 -->
+        </div>
+        
+        <!-- 特殊要求备注 -->
+        <div class="note-section">
+            <label for="specialNote" id="noteLabel">特殊口味备注:</label>
+            <textarea id="specialNote" placeholder="例如：不要香菜、少盐、多辣等..."></textarea>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div id="totalText">总计: <span id="sidebarTotal">0</span> ₽</div>
+                <small id="taxText">已包含所有税费</small>
+            </div>
+            <button class="confirm-order" id="placeOrder" disabled>
+                <span id="placeOrderText">确认下单</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 下单成功弹窗 -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="successTitle">点餐成功！</h3>
+            <p id="orderNumText">订单号: <span id="orderId">#0001</span></p>
+            <p id="waitText">请稍等，厨师正在为您准备美食</p>
+            <!-- 会员注册部分 -->
+            <div class="member-section">
+                <h4 id="memberTitle">注册会员享好礼</h4>
+                <p id="memberDesc">生日当月可获赠特色菜品一份！</p>
+                <button class="continue-btn" id="continueOrder">继续点餐</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 会员中心弹窗 -->
+    <div class="member-modal" id="memberModal">
+        <div class="member-content">
+            <div class="member-header">
+                <h3 id="memberModalTitle">会员中心</h3>
+                <button class="close-member" id="closeMember">&times;</button>
+            </div>
+            
+            <div class="member-tabs">
+                <button class="member-tab-btn active" data-tab="register" id="registerTabBtn">注册会员</button>
+                <button class="member-tab-btn" data-tab="query" id="queryTabBtn">查询会员</button>
+            </div>
+            
+            <!-- 注册会员标签页 -->
+            <div id="register-tab" class="member-tab-content active">
+                <form id="memberRegisterForm">
+                    <div class="form-group">
+                        <label for="regName" id="regNameLabel">姓名:</label>
+                        <input type="text" id="regName" required 
+                               placeholder="请输入姓名" 
+                               maxlength="50">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPhone" id="regPhoneLabel">电话:</label>
+                        <div class="phone-input-container">
+                            <div class="phone-prefix">+7</div>
+                            <input type="text" id="regPhone" required 
+                                   placeholder="请输入10位数字"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   pattern="\d{10}"
+                                   title="请输入10位数字电话号码">
+                        </div>
+                        <small class="hint" id="phoneHint">请输入10位数字 (例如: 9244559999)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regBirthday" id="regBirthdayLabel">生日:</label>
+                        <div class="date-input-container">
+                            <input type="text" id="regBirthday" required
+                                   placeholder="例如: 12122021"
+                                   maxlength="8"
+                                   inputmode="numeric"
+                                   pattern="\d{8}"
+                                   title="请输入日期，格式：日日月月年年年年">
+                        </div>
+                        <small class="hint" id="birthdayHint">请输入日期，格式：日日月月年年年年 (例如: 12122021)</small>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="registerSubmit">立即注册</button>
+                </form>
+                
+                <div class="member-benefits">
+                    <h4><i class="fas fa-gift"></i> <span id="benefitsTitle">会员特权</span></h4>
+                    <ul>
+                        <li id="benefit1">注册即送 <span class="highlight">100积分</span></li>
+                        <li id="benefit2">消费100卢布 = <span class="highlight">1积分</span></li>
+                        <li id="benefit3">生日当天可获赠 <span class="highlight">特色菜品一份</span></li>
+                        <li id="benefit4">生日月消费 <span class="highlight">双倍积分</span></li>
+                        <li id="benefit5">推荐好友注册双方各得 <span class="highlight">50积分</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 查询会员标签页 -->
+            <div id="query-tab" class="member-tab-content">
+                <div class="form-group">
+                    <label for="queryPhone" id="queryPhoneLabel">输入手机号查询:</label>
+                    <div class="phone-input-container">
+                        <div class="phone-prefix">+7</div>
+                        <input type="text" id="queryPhone" 
+                               placeholder="请输入10位数字"
+                               maxlength="10"
+                               inputmode="numeric"
+                               pattern="\d{10}">
+                    </div>
+                </div>
+                <button class="query-btn" id="queryMemberBtn">查询会员</button>
+                
+                <div id="memberInfoDisplay" style="display: none;">
+                    <div class="member-card">
+                        <h4 id="memberNameDisplay"></h4>
+                        <div class="member-details">
+                            <div class="detail-row">
+                                <span id="detailPhone">电话:</span>
+                                <span id="memberPhoneDisplay"></span>
+                            </div>
+                            <div class="detail-row">
+                                <span id="detailBirthday">生日:</span>
+                                <span id="memberBirthdayDisplay"></span>
+                            </div>
+                            <div class="detail-row">
+                                <span id="detailPoints">积分:</span>
+                                <span class="points-badge" id="memberPointsDisplay">0</span>
+                            </div>
+                            <div class="detail-row">
+                                <span id="detailBalance">余额:</span>
+                                <span class="balance-badge" id="memberBalanceDisplay">0 ₽</span>
+                            </div>
+                            <div class="detail-row">
+                                <span id="detailJoinDate">注册时间:</span>
+                                <span id="memberJoinDate"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="member-actions">
+                            <button class="action-btn" id="viewPointsHistory">查看积分记录</button>
+                            <button class="action-btn" id="viewRechargeHistory">查看充值记录</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 积分记录弹窗 -->
+    <div class="history-modal" id="pointsHistoryModal">
+        <div class="history-content">
+            <div class="history-header">
+                <h3 id="pointsHistoryTitle">积分记录</h3>
+                <button class="close-history" id="closePointsHistory">&times;</button>
+            </div>
+            <div class="history-body" id="pointsHistoryList">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 充值记录弹窗 -->
+    <div class="history-modal" id="rechargeHistoryModal">
+        <div class="history-content">
+            <div class="history-header">
+                <h3 id="rechargeHistoryTitle">充值记录</h3>
+                <button class="close-history" id="closeRechargeHistory">&times;</button>
+            </div>
+            <div class="history-body" id="rechargeHistoryList">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册成功弹窗 -->
+    <div class="register-success-modal" id="registerSuccessModal">
+        <div class="register-success-content">
+            <div class="register-success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 id="registerSuccessTitle">注册成功！</h3>
+            
+            <div class="register-success-info">
+                <p id="registerSuccessMessage">恭喜您成为ХАНГИ会员！</p>
+                <div class="success-details">
+                    <div class="detail-row">
+                        <span id="successNameLabel">姓名：</span>
+                        <span id="successMemberName"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span id="successPhoneLabel">电话：</span>
+                        <span id="successMemberPhone"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span id="successBirthdayLabel">生日：</span>
+                        <span id="successMemberBirthday"></span>
+                    </div>
+                    <div class="detail-row">
+                        <span id="successPointsLabel">获得积分：</span>
+                        <span class="points-badge" id="successMemberPoints">100</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="birthday-gift-notice">
+                <i class="fas fa-gift"></i>
+                <p id="birthdayGiftText">生日当天可获赠特色菜品一份！</p>
+            </div>
+            
+            <button class="continue-btn" id="closeRegisterSuccess">确认</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
